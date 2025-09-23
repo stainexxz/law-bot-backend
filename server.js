@@ -6,13 +6,13 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import 'dotenv/config'; 
 
 const app = express();
-const port = 3001;
+// --- CHANGE #1: Use the port Render provides, or 3001 for local development ---
+const port = process.env.PORT || 3001; 
 
 app.use(cors());
 app.use(express.json());
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-// --- FINAL MODEL NAME UPDATE ---
 const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash-latest" });
 
 app.post('/api/ask', async (req, res) => {
@@ -34,6 +34,7 @@ app.post('/api/ask', async (req, res) => {
   }
 });
 
+// --- CHANGE #2: Updated the log message to show the correct port ---
 app.listen(port, () => {
-  console.log(`Backend server with Gemini API listening on http://localhost:${port}`);
+  console.log(`Server listening on port ${port}`);
 });
